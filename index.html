@@ -214,12 +214,23 @@ label{
     padding:17px;
     border:0;
     border-radius:12px;
-    background:#647084;
-    color:#e1e6ed;
+    background:linear-gradient(135deg,#d8b45c,#f5dfa0);
+    color:#06152b;
     font-size:15px;
     font-weight:bold;
-    cursor:not-allowed;
-    opacity:.8;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.pay-button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 22px rgba(216,180,92,.2);
+}
+
+.pay-button:disabled{
+    opacity:.6;
+    cursor:wait;
+    transform:none;
 }
 
 .pending{
@@ -360,6 +371,7 @@ footer p{
 }
 
 @media(max-width:420px){
+
     .amount-grid{
         gap:8px;
     }
@@ -413,30 +425,41 @@ footer p{
     <div class="support-card">
 
         <div class="card-heading">
+
             <h3>Support Kulzzy Radio</h3>
+
             <p>
                 Every contribution makes a difference.
                 Choose an amount and become part of our global journey.
             </p>
+
         </div>
 
         <label for="currency">Choose your currency</label>
 
         <select id="currency" class="currency-select">
+
             <option value="USD">USD - US Dollar ($)</option>
+
             <option value="NGN">NGN - Nigerian Naira (₦)</option>
+
         </select>
 
         <label>Select your contribution</label>
 
         <div class="amount-grid" id="amountGrid">
 
-            <button class="amount" data-usd="2" data-ngn="1000">$2</button>
-            <button class="amount" data-usd="5" data-ngn="2000">$5</button>
-            <button class="amount active" data-usd="10" data-ngn="5000">$10</button>
-            <button class="amount" data-usd="20" data-ngn="10000">$20</button>
-            <button class="amount" data-usd="50" data-ngn="20000">$50</button>
-            <button class="amount" data-usd="100" data-ngn="50000">$100</button>
+            <button type="button" class="amount" data-usd="2" data-ngn="1000">$2</button>
+
+            <button type="button" class="amount" data-usd="5" data-ngn="2000">$5</button>
+
+            <button type="button" class="amount active" data-usd="10" data-ngn="5000">$10</button>
+
+            <button type="button" class="amount" data-usd="20" data-ngn="10000">$20</button>
+
+            <button type="button" class="amount" data-usd="50" data-ngn="20000">$50</button>
+
+            <button type="button" class="amount" data-usd="100" data-ngn="50000">$100</button>
 
         </div>
 
@@ -459,17 +482,23 @@ footer p{
 
         </div>
 
-        <button class="pay-button" disabled>
+        <button
+            class="pay-button"
+            id="payButton"
+            type="button"
+        >
             PAY WITH BACHS
         </button>
 
-        <div class="pending">
-            <strong>PAYMENT ACTIVATION PENDING</strong>
+        <div class="pending" id="paymentMessage" aria-live="polite">
+
+            <strong>SECURE BACHS CHECKOUT</strong>
+
             <p>
-                Our secure payment gateway is currently undergoing
-                verification. International and local contributions
-                will be activated after payment approval.
+                Your contribution will be processed through
+                the Bachs payment gateway.
             </p>
+
         </div>
 
         <p class="repeat-note">
@@ -493,39 +522,55 @@ footer p{
     <div class="reasons">
 
         <div class="reason">
+
             <div class="icon">📻</div>
+
             <h3>Global Broadcasting</h3>
+
             <p>
                 Help maintain and improve our worldwide
                 internet radio broadcasting.
             </p>
+
         </div>
 
         <div class="reason">
+
             <div class="icon">🌍</div>
+
             <h3>Global Expansion</h3>
+
             <p>
                 Help Kulzzy reach more listeners and
                 communities around the world.
             </p>
+
         </div>
 
         <div class="reason">
+
             <div class="icon">🎉</div>
+
             <h3>Celebration Programmes</h3>
+
             <p>
                 Support our mission of celebrating lives
                 and special moments every day.
             </p>
+
         </div>
 
         <div class="reason">
+
             <div class="icon">🚀</div>
+
             <h3>Better Technology</h3>
+
             <p>
                 Help us improve our digital platforms,
-                broadcasting equipment and services.
+                broadcasting technology and services.
             </p>
+
         </div>
 
     </div>
@@ -568,22 +613,45 @@ footer p{
 
 <script>
 
+/* =====================================
+   KULZZY RADIO SUPPORT CENTRE
+   BACHS PAYMENT CONNECTION
+===================================== */
+
+const API_URL =
+"https://kulzzy-support-api.donshangti2.workers.dev";
+
 const currency = document.getElementById("currency");
-const amountButtons = document.querySelectorAll(".amount");
-const customAmount = document.getElementById("customAmount");
-const total = document.getElementById("total");
+
+const amountButtons =
+document.querySelectorAll(".amount");
+
+const customAmount =
+document.getElementById("customAmount");
+
+const total =
+document.getElementById("total");
+
+const payButton =
+document.getElementById("payButton");
+
+const paymentMessage =
+document.getElementById("paymentMessage");
 
 let selectedAmount = 10;
 
+
+/* FORMAT CURRENCY */
+
 function formatAmount(value){
 
-    const code = currency.value;
+    if(currency.value === "NGN"){
 
-    if(code === "NGN"){
         return "₦" + Number(value).toLocaleString("en-NG",{
             minimumFractionDigits:2,
             maximumFractionDigits:2
         });
+
     }
 
     return "$" + Number(value).toLocaleString("en-US",{
@@ -592,6 +660,9 @@ function formatAmount(value){
     });
 
 }
+
+
+/* UPDATE TOTAL */
 
 function updateTotal(){
 
@@ -602,29 +673,38 @@ function updateTotal(){
         : selectedAmount;
 
     total.textContent = formatAmount(
-        Number.isFinite(amount) && amount >= 0 ? amount : 0
+        Number.isFinite(amount) && amount >= 0
+            ? amount
+            : 0
     );
 
 }
 
+
+/* UPDATE PRESET BUTTONS */
+
 function updateButtons(){
 
-    const code = currency.value;
+    const code = currency.value.toLowerCase();
 
     amountButtons.forEach(button => {
 
-        const value = Number(button.dataset[code.toLowerCase()]);
+        const value = Number(button.dataset[code]);
 
         button.textContent = formatAmount(value);
 
         button.classList.toggle(
             "active",
-            value === selectedAmount && customAmount.value === ""
+            value === selectedAmount &&
+            customAmount.value === ""
         );
 
     });
 
 }
+
+
+/* SELECT PRESET AMOUNT */
 
 amountButtons.forEach(button => {
 
@@ -637,34 +717,219 @@ amountButtons.forEach(button => {
         customAmount.value = "";
 
         updateButtons();
+
         updateTotal();
 
     });
 
 });
 
+
+/* CHANGE CURRENCY */
+
 currency.addEventListener("change", () => {
 
-    selectedAmount = currency.value === "NGN" ? 5000 : 10;
+    selectedAmount =
+        currency.value === "NGN" ? 5000 : 10;
 
     customAmount.value = "";
 
     updateButtons();
+
     updateTotal();
 
 });
+
+
+/* CUSTOM AMOUNT */
 
 customAmount.addEventListener("input", () => {
 
-    amountButtons.forEach(button =>
-        button.classList.remove("active")
-    );
+    amountButtons.forEach(button => {
+        button.classList.remove("active");
+    });
 
     updateTotal();
 
 });
 
+
+/* PAYMENT MESSAGE */
+
+function showMessage(title,message){
+
+    paymentMessage.innerHTML = "";
+
+    const heading = document.createElement("strong");
+    heading.textContent = title;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = message;
+
+    paymentMessage.appendChild(heading);
+    paymentMessage.appendChild(paragraph);
+
+}
+
+
+/* CONNECT TO BACHS CHECKOUT */
+
+payButton.addEventListener("click", async () => {
+
+    const custom = customAmount.value.trim();
+
+    const amount = custom !== ""
+        ? Number(custom)
+        : selectedAmount;
+
+    const code = currency.value;
+
+    if(!Number.isFinite(amount) || amount <= 0){
+
+        showMessage(
+            "INVALID AMOUNT",
+            "Please enter a valid contribution amount."
+        );
+
+        return;
+
+    }
+
+    if(code === "NGN" && !Number.isInteger(amount)){
+
+        showMessage(
+            "INVALID NAIRA AMOUNT",
+            "Please enter a whole number in Naira."
+        );
+
+        return;
+
+    }
+
+    if(code === "USD" && amount < 1){
+
+        showMessage(
+            "MINIMUM CONTRIBUTION",
+            "The minimum USD contribution is $1."
+        );
+
+        return;
+
+    }
+
+    if(code === "NGN" && amount < 100){
+
+        showMessage(
+            "MINIMUM CONTRIBUTION",
+            "The minimum Naira contribution is ₦100."
+        );
+
+        return;
+
+    }
+
+    payButton.disabled = true;
+
+    payButton.textContent =
+        "CONNECTING TO BACHS...";
+
+    showMessage(
+        "SECURE PAYMENT CONNECTION",
+        "Please wait while we prepare your checkout."
+    );
+
+    try{
+
+        const result = await fetch(
+            API_URL + "/api/create-checkout",
+            {
+                method:"POST",
+
+                headers:{
+                    "Content-Type":"application/json"
+                },
+
+                body:JSON.stringify({
+                    amount:amount,
+                    currency:code
+                })
+            }
+        );
+
+        const data = await result.json();
+
+        if(!result.ok || !data.success){
+
+            throw new Error(
+                data.message ||
+                "Unable to create payment checkout."
+            );
+
+        }
+
+        if(
+            !data.checkout_url ||
+            !data.checkout_url.startsWith("https://")
+        ){
+
+            throw new Error(
+                "The payment gateway returned an invalid checkout address."
+            );
+
+        }
+
+        showMessage(
+            "CHECKOUT READY",
+            "Redirecting you to secure Bachs checkout..."
+        );
+
+        window.location.href = data.checkout_url;
+
+    }catch(error){
+
+        showMessage(
+            "PAYMENT CONNECTION FAILED",
+            error.message || "Please try again."
+        );
+
+        payButton.disabled = false;
+
+        payButton.textContent =
+            "PAY WITH BACHS";
+
+    }
+
+});
+
+
+/* RETURN FROM PAYMENT CHECKOUT */
+
+const params =
+new URLSearchParams(window.location.search);
+
+if(params.get("payment") === "returned"){
+
+    showMessage(
+        "THANK YOU FOR SUPPORTING KULZZY RADIO!",
+        "You have returned from checkout. Your payment must still be verified through Bachs before it can be confirmed."
+    );
+
+}
+
+if(params.get("payment") === "cancelled"){
+
+    showMessage(
+        "CHECKOUT CANCELLED",
+        "You can return and make a contribution whenever you are ready."
+    );
+
+}
+
+
+/* INITIALISE PAGE */
+
 updateButtons();
+
 updateTotal();
 
 </script>
