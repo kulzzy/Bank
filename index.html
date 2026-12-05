@@ -2,175 +2,379 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#06122a">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06152b">
 
-<title>Kulzzy Radio | Support</title>
+<title>Kulzzy Radio | Support Centre</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+:root{
+    --navy:#06152b;
+    --navy2:#0b2040;
+    --gold:#d8b45c;
+    --gold2:#f5dfa0;
+    --white:#ffffff;
+    --muted:#aab7ca;
+    --panel:#102747;
 }
 
-:root {
-    --navy: #06122a;
-    --navy-light: #0c2144;
-    --gold: #ffd700;
-    --white: #ffffff;
-    --muted: #cbd5e1;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-body {
-    min-height: 100vh;
-    background: var(--navy);
-    color: var(--white);
-    font-family: Arial, Helvetica, sans-serif;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+html{
+    scroll-behavior:smooth;
 }
 
-.container {
-    width: 100%;
-    max-width: 500px;
-    margin: auto;
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--navy);
+    color:white;
+    min-height:100vh;
+    padding-top:env(safe-area-inset-top);
 }
 
-.card {
-    background: var(--navy-light);
-    border: 1px solid rgba(255, 215, 0, 0.45);
-    border-radius: 18px;
-    padding: 25px 20px;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+header{
+    padding:20px 16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-bottom:1px solid rgba(216,180,92,.25);
+    background:#07172e;
 }
 
-.brand {
-    text-align: center;
-    margin-bottom: 22px;
+.logo{
+    text-align:center;
 }
 
-.brand h1 {
-    color: var(--gold);
-    font-size: 27px;
-    font-weight: 900;
-    letter-spacing: 1px;
+.logo h1{
+    font-size:23px;
+    letter-spacing:3px;
+    color:var(--gold2);
+    font-weight:900;
 }
 
-.brand p {
-    color: var(--white);
-    font-size: 13px;
-    margin-top: 8px;
+.logo p{
+    font-size:10px;
+    letter-spacing:3px;
+    color:white;
+    margin-top:6px;
 }
 
-h2 {
-    text-align: center;
-    color: var(--gold);
-    font-size: 22px;
-    margin-bottom: 12px;
+.hero{
+    text-align:center;
+    padding:55px 20px 35px;
+    background:
+    radial-gradient(ellipse at top,rgba(216,180,92,.15),transparent 65%);
 }
 
-.intro {
-    text-align: center;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.7;
-    margin-bottom: 22px;
+.badge{
+    display:inline-block;
+    border:1px solid var(--gold);
+    color:var(--gold2);
+    padding:8px 16px;
+    border-radius:30px;
+    font-size:11px;
+    letter-spacing:2px;
+    margin-bottom:22px;
 }
 
-label {
-    display: block;
-    font-size: 14px;
-    font-weight: bold;
-    margin: 17px 0 8px;
-    color: var(--white);
+.hero h2{
+    font-size:clamp(29px,7vw,46px);
+    line-height:1.2;
+    margin-bottom:16px;
 }
 
-input {
-    display: block;
-    width: 100%;
-    min-height: 48px;
-    padding: 13px;
-    border: 1px solid #425576;
-    border-radius: 10px;
-    background: #06122a;
-    color: var(--white);
-    font-size: 16px;
-    outline: none;
+.hero h2 span{
+    color:var(--gold2);
 }
 
-input:focus {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.15);
+.hero p{
+    color:var(--muted);
+    max-width:550px;
+    margin:auto;
+    font-size:15px;
+    line-height:1.8;
 }
 
-input::placeholder {
-    color: #94a3b8;
+.support-section{
+    width:min(100% - 30px,650px);
+    margin:15px auto 45px;
 }
 
-button {
-    display: block;
-    width: 100%;
-    min-height: 50px;
-    border: none;
-    border-radius: 10px;
-    margin-top: 23px;
-    padding: 14px;
-    background: var(--gold);
-    color: var(--navy);
-    font-size: 16px;
-    font-weight: 900;
-    cursor: pointer;
+.support-card{
+    background:linear-gradient(145deg,#102747,#0a1d37);
+    border:1px solid rgba(216,180,92,.35);
+    border-radius:20px;
+    padding:25px 20px;
+    box-shadow:0 15px 45px rgba(0,0,0,.25);
 }
 
-button:active {
-    transform: scale(0.99);
+.card-heading{
+    text-align:center;
+    margin-bottom:25px;
 }
 
-button:disabled {
-    opacity: 0.65;
-    cursor: wait;
+.card-heading h3{
+    color:var(--gold2);
+    font-size:23px;
+    margin-bottom:9px;
 }
 
-.notice {
-    background: rgba(255, 215, 0, 0.08);
-    border: 1px solid rgba(255, 215, 0, 0.25);
-    border-radius: 10px;
-    padding: 13px;
-    margin-top: 18px;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.7;
-    text-align: center;
+.card-heading p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.6;
 }
 
-footer {
-    width: 100%;
-    max-width: 500px;
-    text-align: center;
-    padding: 22px 8px 8px;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.8;
+label{
+    display:block;
+    font-size:13px;
+    color:#e8edf5;
+    margin-bottom:10px;
 }
 
-footer strong {
-    color: var(--gold);
+.currency-select{
+    width:100%;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid rgba(216,180,92,.4);
+    background:#07172e;
+    color:white;
+    font-size:15px;
+    margin-bottom:23px;
+    outline:none;
 }
 
-@media (max-width: 360px) {
-    body {
-        padding: 12px;
+.amount-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:11px;
+    margin-bottom:23px;
+}
+
+.amount{
+    background:#091b34;
+    color:white;
+    border:1px solid #334761;
+    border-radius:12px;
+    padding:17px 5px;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.amount:hover,
+.amount.active{
+    border-color:var(--gold);
+    background:rgba(216,180,92,.16);
+    color:var(--gold2);
+}
+
+.custom-input{
+    width:100%;
+    background:#07172e;
+    border:1px solid rgba(216,180,92,.4);
+    padding:16px;
+    border-radius:10px;
+    color:white;
+    font-size:16px;
+    outline:none;
+    margin-bottom:20px;
+}
+
+.custom-input:focus{
+    border-color:var(--gold);
+}
+
+.summary{
+    background:#07172e;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.summary small{
+    color:var(--muted);
+    font-size:12px;
+}
+
+.summary h2{
+    color:var(--gold2);
+    font-size:32px;
+    margin-top:8px;
+}
+
+.pay-button{
+    width:100%;
+    padding:17px;
+    border:0;
+    border-radius:12px;
+    background:#647084;
+    color:#e1e6ed;
+    font-size:15px;
+    font-weight:bold;
+    cursor:not-allowed;
+    opacity:.8;
+}
+
+.pending{
+    text-align:center;
+    margin-top:17px;
+    padding:14px;
+    background:rgba(216,180,92,.08);
+    border:1px solid rgba(216,180,92,.25);
+    border-radius:10px;
+}
+
+.pending strong{
+    color:var(--gold2);
+    font-size:13px;
+}
+
+.pending p{
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+    margin-top:7px;
+}
+
+.repeat-note{
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+    margin-top:18px;
+    line-height:1.7;
+}
+
+.why{
+    padding:40px 20px;
+    background:#081a33;
+    text-align:center;
+}
+
+.why h2{
+    color:var(--gold2);
+    font-size:25px;
+    margin-bottom:12px;
+}
+
+.why-intro{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.7;
+    max-width:550px;
+    margin:0 auto 30px;
+}
+
+.reasons{
+    max-width:750px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+}
+
+.reason{
+    padding:22px 13px;
+    background:var(--panel);
+    border:1px solid rgba(216,180,92,.2);
+    border-radius:14px;
+}
+
+.reason .icon{
+    font-size:27px;
+    margin-bottom:12px;
+}
+
+.reason h3{
+    color:var(--gold2);
+    font-size:14px;
+    margin-bottom:8px;
+}
+
+.reason p{
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.6;
+}
+
+.recognition{
+    padding:45px 20px;
+    text-align:center;
+}
+
+.recognition h2{
+    color:var(--gold2);
+    margin-bottom:12px;
+    font-size:23px;
+}
+
+.recognition p{
+    max-width:520px;
+    margin:auto;
+    color:var(--muted);
+    line-height:1.8;
+    font-size:14px;
+}
+
+.closing{
+    padding:35px 20px;
+    text-align:center;
+    background:linear-gradient(145deg,#102747,#07172e);
+    border-top:1px solid rgba(216,180,92,.3);
+}
+
+.closing h2{
+    color:var(--gold2);
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.closing p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+}
+
+footer{
+    padding:22px 15px;
+    text-align:center;
+    background:#041020;
+}
+
+footer h3{
+    color:var(--gold2);
+    letter-spacing:2px;
+    font-size:15px;
+}
+
+footer p{
+    color:#8492a7;
+    font-size:11px;
+    margin-top:8px;
+}
+
+@media(max-width:420px){
+    .amount-grid{
+        gap:8px;
     }
 
-    .card {
-        padding: 20px 15px;
+    .amount{
+        font-size:15px;
+        padding:15px 3px;
     }
 
-    .brand h1 {
-        font-size: 24px;
+    .support-card{
+        padding:22px 15px;
+    }
+
+    .reasons{
+        gap:10px;
     }
 }
 </style>
@@ -178,130 +382,291 @@ footer strong {
 
 <body>
 
-<main class="container">
+<header>
+    <div class="logo">
+        <h1>KULZZY RADIO</h1>
+        <p>CELEBRATING LIVES EVERYDAY</p>
+    </div>
+</header>
 
-    <section class="card">
+<section class="hero">
 
-        <header class="brand">
-            <h1>KULZZY RADIO</h1>
-            <p>Celebrating Lives Everyday</p>
-        </header>
+    <div class="badge">
+        GLOBAL SUPPORT CENTRE
+    </div>
 
-        <h2>SUPPORT KULZZY RADIO</h2>
+    <h2>
+        KEEP THE CELEBRATION<br>
+        <span>ALIVE!</span>
+    </h2>
 
-        <p class="intro">
-            Your financial support helps Kulzzy Radio continue its
-            activities, celebrate lives, serve listeners, and grow
-            our celebration community.
+    <p>
+        Kulzzy Radio brings people, cultures and celebrations
+        together across the world. Your support helps us grow,
+        broadcast and reach more lives every day.
+    </p>
+
+</section>
+
+<section class="support-section">
+
+    <div class="support-card">
+
+        <div class="card-heading">
+            <h3>Support Kulzzy Radio</h3>
+            <p>
+                Every contribution makes a difference.
+                Choose an amount and become part of our global journey.
+            </p>
+        </div>
+
+        <label for="currency">Choose your currency</label>
+
+        <select id="currency" class="currency-select">
+            <option value="USD">USD - US Dollar ($)</option>
+            <option value="NGN">NGN - Nigerian Naira (₦)</option>
+        </select>
+
+        <label>Select your contribution</label>
+
+        <div class="amount-grid" id="amountGrid">
+
+            <button class="amount" data-usd="2" data-ngn="1000">$2</button>
+            <button class="amount" data-usd="5" data-ngn="2000">$5</button>
+            <button class="amount active" data-usd="10" data-ngn="5000">$10</button>
+            <button class="amount" data-usd="20" data-ngn="10000">$20</button>
+            <button class="amount" data-usd="50" data-ngn="20000">$50</button>
+            <button class="amount" data-usd="100" data-ngn="50000">$100</button>
+
+        </div>
+
+        <label for="customAmount">Or enter your own amount</label>
+
+        <input
+            type="number"
+            id="customAmount"
+            class="custom-input"
+            placeholder="Enter contribution amount"
+            min="1"
+            step="any"
+        >
+
+        <div class="summary">
+
+            <small>YOUR SELECTED CONTRIBUTION</small>
+
+            <h2 id="total">$10.00</h2>
+
+        </div>
+
+        <button class="pay-button" disabled>
+            PAY WITH BACHS
+        </button>
+
+        <div class="pending">
+            <strong>PAYMENT ACTIVATION PENDING</strong>
+            <p>
+                Our secure payment gateway is currently undergoing
+                verification. International and local contributions
+                will be activated after payment approval.
+            </p>
+        </div>
+
+        <p class="repeat-note">
+            ❤️ You can support Kulzzy Radio as many times as you wish.
             Every contribution is appreciated.
         </p>
 
-        <form id="supportForm">
+    </div>
 
-            <label for="bankName">BANK NAME</label>
-            <input
-                type="text"
-                id="bankName"
-                name="bank_name"
-                placeholder="Enter your bank name"
-                autocomplete="organization"
-                required
-            >
+</section>
 
-            <label for="whatsapp">
-                ACTIVE WHATSAPP NUMBER WITH COUNTRY CODE
-            </label>
-            <input
-                type="tel"
-                id="whatsapp"
-                name="whatsapp"
-                placeholder="Example: +2348012345678"
-                autocomplete="tel"
-                inputmode="tel"
-                required
-            >
+<section class="why">
 
-            <button type="submit" id="payButton">
-                SUPPORT HERE
-            </button>
+    <h2>Why Support Kulzzy?</h2>
 
-        </form>
+    <p class="why-intro">
+        Your generosity helps us build a stronger global
+        celebration platform and continue bringing people together.
+    </p>
 
-        <div class="notice">
-            You will be redirected to the official Kulzzy Radio
-            payment page to continue. Please review the payment
-            details displayed there before proceeding.
+    <div class="reasons">
+
+        <div class="reason">
+            <div class="icon">📻</div>
+            <h3>Global Broadcasting</h3>
+            <p>
+                Help maintain and improve our worldwide
+                internet radio broadcasting.
+            </p>
         </div>
 
-    </section>
+        <div class="reason">
+            <div class="icon">🌍</div>
+            <h3>Global Expansion</h3>
+            <p>
+                Help Kulzzy reach more listeners and
+                communities around the world.
+            </p>
+        </div>
 
-</main>
+        <div class="reason">
+            <div class="icon">🎉</div>
+            <h3>Celebration Programmes</h3>
+            <p>
+                Support our mission of celebrating lives
+                and special moments every day.
+            </p>
+        </div>
+
+        <div class="reason">
+            <div class="icon">🚀</div>
+            <h3>Better Technology</h3>
+            <p>
+                Help us improve our digital platforms,
+                broadcasting equipment and services.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="recognition">
+
+    <h2>Every Supporter Matters</h2>
+
+    <p>
+        Whether you contribute $2 or $200, your generosity
+        means something to us. You are helping build a
+        worldwide platform dedicated to celebrating lives.
+        Thank you for believing in Kulzzy Radio.
+    </p>
+
+</section>
+
+<section class="closing">
+
+    <h2>Be Part of Our Journey</h2>
+
+    <p>
+        Together, we can take global celebrations further.<br><br>
+        Thank you for supporting Kulzzy Radio Network.
+    </p>
+
+</section>
 
 <footer>
-    <strong>KULZZY RADIO NETWORK</strong><br>
-    Celebrating Lives Everyday<br>
-    STAY TUNED IN
+
+    <h3>KULZZY RADIO</h3>
+
+    <p>Celebrating Lives Everyday</p>
+
+    <p>Global Internet Radio Network</p>
+
 </footer>
 
 <script>
-(function () {
-    "use strict";
 
-    /*
-     * EXISTING PAYMENT PAGE
-     * The original payment destination remains unchanged.
-     */
+const currency = document.getElementById("currency");
+const amountButtons = document.querySelectorAll(".amount");
+const customAmount = document.getElementById("customAmount");
+const total = document.getElementById("total");
 
-    const PAYMENT_PAGE =
-        "https://kulzzy.github.io/Bank/payment.html";
+let selectedAmount = 10;
 
-    const form = document.getElementById("supportForm");
-    const bankInput = document.getElementById("bankName");
-    const whatsappInput = document.getElementById("whatsapp");
-    const payButton = document.getElementById("payButton");
+function formatAmount(value){
 
-    form.addEventListener("submit", function (event) {
-        event.preventDefault();
+    const code = currency.value;
 
-        const bankName = bankInput.value.trim();
-        const whatsapp = whatsappInput.value.trim();
+    if(code === "NGN"){
+        return "₦" + Number(value).toLocaleString("en-NG",{
+            minimumFractionDigits:2,
+            maximumFractionDigits:2
+        });
+    }
 
-        if (bankName.length < 2) {
-            alert("Please enter a valid bank name.");
-            bankInput.focus();
-            return;
-        }
+    return "$" + Number(value).toLocaleString("en-US",{
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+    });
 
-        const phoneDigits = whatsapp.replace(/\D/g, "");
+}
 
-        if (phoneDigits.length < 7 || phoneDigits.length > 15) {
-            alert(
-                "Please enter a valid active WhatsApp number with country code."
-            );
-            whatsappInput.focus();
-            return;
-        }
+function updateTotal(){
 
-        /*
-         * Pass the entered details to the existing payment page.
-         * The destination URL and payment-page flow are preserved.
-         */
+    const custom = customAmount.value.trim();
 
-        const destination = new URL(PAYMENT_PAGE);
+    const amount = custom !== ""
+        ? Number(custom)
+        : selectedAmount;
 
-        destination.searchParams.set("bank_name", bankName);
-        destination.searchParams.set("whatsapp", whatsapp);
-        destination.searchParams.set(
-            "purpose",
-            "SUPPORT KULZZY RADIO"
+    total.textContent = formatAmount(
+        Number.isFinite(amount) && amount >= 0 ? amount : 0
+    );
+
+}
+
+function updateButtons(){
+
+    const code = currency.value;
+
+    amountButtons.forEach(button => {
+
+        const value = Number(button.dataset[code.toLowerCase()]);
+
+        button.textContent = formatAmount(value);
+
+        button.classList.toggle(
+            "active",
+            value === selectedAmount && customAmount.value === ""
         );
 
-        payButton.disabled = true;
-        payButton.textContent = "OPENING PAYMENT PAGE...";
-
-        window.location.href = destination.toString();
     });
-})();
+
+}
+
+amountButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        selectedAmount = Number(
+            button.dataset[currency.value.toLowerCase()]
+        );
+
+        customAmount.value = "";
+
+        updateButtons();
+        updateTotal();
+
+    });
+
+});
+
+currency.addEventListener("change", () => {
+
+    selectedAmount = currency.value === "NGN" ? 5000 : 10;
+
+    customAmount.value = "";
+
+    updateButtons();
+    updateTotal();
+
+});
+
+customAmount.addEventListener("input", () => {
+
+    amountButtons.forEach(button =>
+        button.classList.remove("active")
+    );
+
+    updateTotal();
+
+});
+
+updateButtons();
+updateTotal();
+
 </script>
 
 </body>
